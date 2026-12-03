@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T15:21:26.491Z",
+  "generated_at": "2026-12-03T15:24:49.596Z",
   "items": {
     "problem:2": {
       "kind": "problem",
@@ -88,9 +88,9 @@
       "url": "https://www.deep-ml.com/problems/10",
       "path": "problems/0010-calculate-covariance-matrix",
       "first_solved_at": "2026-12-03T15:20:57.505Z",
-      "last_pushed_at": "2026-12-03T15:21:25.700Z",
+      "last_pushed_at": "2026-12-03T15:24:48.603Z",
       "language": "python",
-      "lines": 4
+      "lines": 15
     }
   }
 }
