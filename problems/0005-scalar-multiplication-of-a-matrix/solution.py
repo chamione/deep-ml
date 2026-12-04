@@ -1,14 +1,7 @@
-import torch
+import numpy as np
 
-def scalar_multiply(matrix, scalar) -> torch.Tensor:
-    """
-    Multiply each element of a 2D matrix by a scalar using PyTorch.
-    Inputs can be Python lists, NumPy arrays, or torch Tensors.
-    Returns a 2D tensor of the same shape.
-    """
-    # Convert input to tensor
-    m_t = torch.as_tensor(matrix, dtype=torch.float)
+def scalar_multiply(matrix: list[list[int|float]], scalar: int|float) -> list[list[int|float]]:
+    return (np.array(matrix) * scalar).tolist()
 
-    return m_t*scalar
-    # Your implementation here
-    pass
+
+    
