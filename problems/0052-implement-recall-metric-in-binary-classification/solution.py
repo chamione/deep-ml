@@ -11,5 +11,14 @@ def recall(y_true: torch.Tensor, y_pred: torch.Tensor) -> float:
     Returns:
         Recall value as a float
     """
-    # Your code here
-    pass
+    # True Positives: actual positive AND predicted positive
+    tp = torch.sum((y_true == 1) & (y_pred == 1))
+    
+    # False Negatives: actual positive BUT predicted negative
+    fn = torch.sum((y_true == 1) & (y_pred == 0))
+    
+    denominator = tp + fn
+    if denominator == 0:
+        return 0.0
+    
+    return (tp / denominator).item()
