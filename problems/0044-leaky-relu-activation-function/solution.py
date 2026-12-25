@@ -1,4 +1,5 @@
 import torch
+import torch.nn as nn
 
 def leaky_relu(z: torch.Tensor, alpha: float = 0.01) -> torch.Tensor:
     """
@@ -11,6 +12,6 @@ def leaky_relu(z: torch.Tensor, alpha: float = 0.01) -> torch.Tensor:
     Returns:
         Output tensor after applying Leaky ReLU
     """
-    # Your implementation here
-    return torch.where(z>=0, z, alpha*z)
+    act = nn.LeakyReLU(alpha)
+    return act(torch.tensor(z, dtype=float64))
 
