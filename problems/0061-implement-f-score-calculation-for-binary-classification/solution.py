@@ -1,28 +1,28 @@
-import numpy as np
+import torch
 
-def f_score(y_true, y_pred, beta):
+def f_score(y_true: torch.Tensor, y_pred: torch.Tensor, beta: float) -> float:
     """
     Calculate F-Score for a binary classification task.
 
-    :param y_true: Numpy array of true labels
-    :param y_pred: Numpy array of predicted labels
-    :param beta: Weight of recall relative to precision (beta > 1 favours recall)
+    :param y_true: torch.Tensor of true labels (binary)
+    :param y_pred: torch.Tensor of predicted labels (binary)
+    :param beta: The weight of precision in the harmonic mean
     :return: F-Score rounded to three decimal places
     """
-    y_true = np.asarray(y_true)
-    y_pred = np.asarray(y_pred)
+    y_true = y_true.to(torch.int64)
+    y_pred = y_pred.to(torch.int64)
 
-    tp = np.sum((y_true == 1) & (y_pred == 1))
-    fp = np.sum((y_true == 0) & (y_pred == 1))
-    fn = np.sum((y_true == 1) & (y_pred == 0))
+    tp = torch.sum((y_true == 1) & (y_pred == 1)).item()
+    fp = torch.sum((y_true == 0) & (y_pred == 1)).item()
+    fn = torch.sum((y_true == 1) & (y_pred == 0)).item()
 
     precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0
-    recall = tp / (tp + fn) if (tp + fn) > 0 else 0.0
+    recall    = tp / (tp + fn) if (tp + fn) > 0 else 0.0
 
-    beta_sq = beta ** 2
+    beta_sq = float(beta) ** 2
     denominator = beta_sq * precision + recall
 
-    if denominator == 0:
+    if denominator == 0.0:
         return 0.0
 
     score = (1 + beta_sq) * precision * recall / denominator
