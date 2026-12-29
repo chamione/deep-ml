@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T08:31:10.714Z",
+  "generated_at": "2026-12-29T08:32:39.545Z",
   "items": {
     "problem:2": {
       "kind": "problem",
@@ -400,9 +400,9 @@
       "url": "https://www.deep-ml.com/problems/65",
       "path": "problems/0065-implement-compressed-row-sparse-matrix-csr-format-conversion",
       "first_solved_at": "2026-12-29T08:31:09.639Z",
-      "last_pushed_at": "2026-12-29T08:31:09.639Z",
+      "last_pushed_at": "2026-12-29T08:32:38.101Z",
       "language": "python",
-      "lines": 20
+      "lines": 22
     }
   }
 }
