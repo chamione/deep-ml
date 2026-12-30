@@ -24,9 +24,3 @@ def orthogonal_projection(v, L):
         result.append(value)
 
     return result
-
-
-# Example
-v = [3, 4]
-L = [1, 0]
-print(orthogonal_projection(v, L))  # [3.0, 0.0]
