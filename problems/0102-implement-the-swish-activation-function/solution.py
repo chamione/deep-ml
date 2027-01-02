@@ -1,8 +1,13 @@
-import math
+import torch
 
-def swish(x: float) -> float:
-    if x >= 0:
-        return x / (1 + math.exp(-x))
-    else:
-        ex = math.exp(x)
-        return x * ex / (1 + ex)
+def swish(x: torch.Tensor) -> torch.Tensor:
+    """
+    Implements the Swish activation function.
+
+    Args:
+        x: Input tensor
+
+    Returns:
+        The Swish activation value as a tensor
+    """
+    return x * torch.sigmoid(x)
